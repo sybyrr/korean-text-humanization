@@ -1,0 +1,7 @@
+# 주 arm. base.yaml 기본값 그대로 (인간 원문 chosen · 탐지기 재초기화 · full replay).
+# Round 1을 기준으로 이후 라운드의 성능을 비교한다.
+arm:
+  name: main
+  anchor: human
+  detector_reinit: true
+  replay: full

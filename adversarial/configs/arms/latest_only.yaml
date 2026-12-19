@@ -1,0 +1,9 @@
+# latest-only replay ablation.
+# 탐지기 재학습 데이터에서 원본 AI 와 이전 라운드 재서술문을 빼고
+# 최신 라운드 재서술문 + 고정 인간만 쓴다.
+# 원본 AI와 이전 라운드 출력을 제외했을 때의 영향을 비교한다.
+arm:
+  name: latest_only
+  anchor: human
+  detector_reinit: true
+  replay: latest_only

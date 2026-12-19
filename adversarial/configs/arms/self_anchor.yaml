@@ -1,0 +1,7 @@
+# self-anchor DPO ablation. 상호 과적합의 원인을 가려내기 위한 비교군.
+# y_w = 후보 중 D_t 점수가 가장 낮은 자기 생성물 (인간 원문 chosen 없음).
+arm:
+  name: self_anchor
+  anchor: self
+  detector_reinit: true
+  replay: full
