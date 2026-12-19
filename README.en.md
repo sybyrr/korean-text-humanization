@@ -63,7 +63,7 @@ Model architecture and losses are described in the [methodology](docs/methodolog
 | RQ4. Does evasion training also raise how often people judge the text as human-written? | 4 raters judge Human/G0/G1/G2 versions of 50 articles blind |
 
 **ASR (Attack Success Rate)** is the share of all generator outputs that a detector classifies as human-written.
-The main experiments use the 95th percentile of each detector's scores on human originals as the threshold.
+The experiments in sections 1–3 use the 95th percentile of each detector's scores on human originals as the threshold.
 Outputs with repetition collapse can also enter both the numerator and denominator of raw ASR, so we report the collapse rate separately.
 Semantic cosine is the embedding similarity between the input AI text and the output, with embedding input truncated to 256 tokens.
 
@@ -127,7 +127,7 @@ Some combinations also showed heavy repetition collapse, so raw ASR alone cannot
 ### 4. Adversarial alignment
 
 We trained D1 on the outputs of the existing G1, then trained G2 further using candidates that D1 caught.
-We used **a separate news test set of 1,985 articles**; the data version and decoding settings differ from the main experiment.
+We used **a separate news test set of 1,985 articles**; the data version and decoding settings differ from the news experiment in section 1.
 
 | Detector | G1 ASR | G2 ASR |
 |---|---:|---:|
