@@ -13,7 +13,7 @@ AI가 작성한 한국어 글을 받아 **내용을 유지하면서 사람이 �
 [MASH](https://arxiv.org/abs/2601.08564)를 바탕으로 한국어 데이터와 KoBART를 사용하고, Style-injection SFT 이후 DPOP로 detector 회피를 학습했습니다.
 
 사람다운 문체를 측정하기 위한 proxy로 별도 학습한 detector의 판정을 사용했습니다.
-뉴스를 중심으로 방법을 구축한 뒤 6개 도메인 전이, prompting baseline, 강화된 detector를 활용한 추가 학습, 블라인드 사람 평가로 효과와 한계를 확인했습니다.
+뉴스를 중심으로 방법을 구축한 뒤 6개 도메인 전이, 강화된 detector를 활용한 추가 학습, 블라인드 사람 평가 등을 실험해 효과와 한계를 확인했습니다.
 
 뉴스 test 2,044편에서 DPOP generator는 **RoBERTa ASR 79.6%, SCRN ASR 71.3%, 의미 cosine 0.988**을 기록했습니다.
 
@@ -67,7 +67,7 @@ AI가 작성한 한국어 글을 받아 **내용을 유지하면서 사람이 �
 반복 붕괴 출력도 raw ASR의 분모·분자에 포함될 수 있으므로 붕괴율을 별도로 보고합니다.
 의미 cosine은 입력 AI 글과 출력의 임베딩 유사도이며, 임베딩 입력은 최대 256 token입니다.
 
-### 1. 뉴스 주 실험
+### 1. 뉴스 실험
 
 원천 뉴스 24,500편에서 detector 학습 문서를 제외하고 pair 선별·중복 제거를 거쳐 **20,343쌍**을 구성했습니다.
 Generator split은 train **16,266**, dev **2,033**, test **2,044**입니다.
@@ -79,7 +79,7 @@ Generator split은 train **16,266**, dev **2,033**, test **2,044**입니다.
 
 DPOP 이후 두 detector에 대한 ASR이 높아졌고 의미 cosine은 유지됐습니다. 붕괴율은 0.5%p 증가했습니다.
 
-<img src="results/figures/news_main_results.png" alt="뉴스 주 실험" width="70%">
+<img src="results/figures/news_main_results.png" alt="뉴스 실험" width="70%">
 
 [집계 수치·조건](results/metrics/news_main_results.json)
 

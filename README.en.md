@@ -13,7 +13,7 @@ This project develops a **generator that takes Korean text written by an AI and 
 Building on [MASH](https://arxiv.org/abs/2601.08564), we used Korean data and KoBART, and after style-injection SFT we trained the generator with DPOP to evade detectors.
 
 As a proxy for human-like style, we used the judgments of a separately trained detector.
-We built the method on news first, then checked its effects and limits through transfer across six domains, a prompting baseline, further training with a stronger detector, and a blind human evaluation.
+We built the method on news first, then ran experiments such as transfer across six domains, further training with a stronger detector, and a blind human evaluation to check its effects and limits.
 
 On 2,044 news test articles, the DPOP generator reached **RoBERTa ASR 79.6%, SCRN ASR 71.3%, and semantic cosine 0.988**.
 
@@ -67,7 +67,7 @@ The main experiments use the 95th percentile of each detector's scores on human 
 Outputs with repetition collapse can also enter both the numerator and denominator of raw ASR, so we report the collapse rate separately.
 Semantic cosine is the embedding similarity between the input AI text and the output, with embedding input truncated to 256 tokens.
 
-### 1. Main news experiment
+### 1. News experiment
 
 From 24,500 source news articles, we removed the articles used to train the detector, filtered pairs, and removed duplicates, which gave **20,343 pairs**.
 The generator splits are train **16,266**, dev **2,033**, and test **2,044**.
@@ -79,7 +79,7 @@ The generator splits are train **16,266**, dev **2,033**, and test **2,044**.
 
 After DPOP, ASR rose on both detectors and semantic cosine stayed the same. The collapse rate rose by 0.5 percentage points.
 
-<img src="results/figures/news_main_results.png" alt="Main news experiment" width="70%">
+<img src="results/figures/news_main_results.png" alt="News experiment" width="70%">
 
 [Aggregate numbers and settings](results/metrics/news_main_results.json)
 
